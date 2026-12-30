@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="es-CO">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Cargadores para edificios en Bogotá | Prueba JVTEL</title>
+<meta name="description" content="Prueba interna: portada con visita técnica para instalar cargadores de carros eléctricos en edificios.">
+<link rel="icon" href="img/logo.png">
+<link rel="preload" as="image" href="img/fg-off.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600&display=swap">
+<style>
+:root{
+  --noche:#0b1a2e; --azul:#0c6cb4; --azul-osc:#09558f;
+  --azul-fino:linear-gradient(175deg,#1a79c4 0%,#0c6cb4 45%,#095a9a 100%); --azul-hondo:linear-gradient(175deg,#0c66ab 0%,#09558f 50%,#07467a 100%);
+  --filo:inset 0 1px 0 rgb(255 255 255/.28),inset 0 0 0 1px rgb(255 255 255/.06),0 1px 2px rgb(7 50 88/.3),0 8px 20px -8px rgb(12 108 180/.55);
+  --rayo:#6cc4ff; --rojo:#b3202e;
+  --tinta:#0f1c2c; --gris:#4a5a6c; --linea:#8494a6; --papel:#fff; --suave:#eef3f8;
+  --r-foto:4px; --r-control:6px; /* esquinas casi rectas */
+  --curva:cubic-bezier(.22,1,.36,1);
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font:400 16px/24px Manrope,system-ui,sans-serif;color:var(--tinta);background:var(--papel);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+h1,h2{text-wrap:balance;font-weight:600;letter-spacing:-.02em}
+p{text-wrap:pretty}
+:focus-visible{outline:3px solid var(--rayo);outline-offset:3px;border-radius:var(--r-control)}
+#t3:focus{outline:none}
+.saltar{position:fixed;left:16px;top:-64px;z-index:20;background:#fff;padding:8px 12px;border-radius:var(--r-control)}
+.saltar:focus{top:16px}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:8px 24px;border:0;border-radius:var(--r-control);background:var(--azul-fino);box-shadow:var(--filo);color:#fff;font:600 16px/24px Manrope,sans-serif;text-decoration:none;cursor:pointer;transition:background-color .3s var(--curva),transform .3s var(--curva)}
+.btn{position:relative;isolation:isolate;gap:12px}
+.btn::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:var(--azul-hondo);clip-path:inset(0 100% 0 0);transition:clip-path .5s var(--curva)}
+.btn:hover::before{clip-path:inset(0)} .btn:active{transform:scale(.98)}
+.btn.claro,.btn.sec{box-shadow:none}
+.btn.claro{background:#fff;color:var(--tinta)} .btn.claro::before{background:#cfe5f7}
+.btn.sec{background:var(--suave);color:var(--tinta)} .btn.sec::before{background:#dbe5ef}
+
+.barra{position:fixed;z-index:10;top:16px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:32px;padding:8px 8px 8px 16px;border-radius:12px;background:rgb(255 255 255/.92);backdrop-filter:blur(16px);box-shadow:0 4px 24px rgb(15 28 44/.12)}
+.barra img{display:block;height:40px;width:auto}
+.barra .btn{min-height:40px;padding:8px 16px;font-size:14px;line-height:20px;border-radius:4px}
+
+/* Efectos: ver js/efectos.js */
+.foto{--zoom:1;position:relative;display:block;overflow:hidden}
+.foto>img{transform:scale(var(--zoom));transition:transform .8s var(--curva)}
+.foto>i{position:absolute;left:0;right:0;height:calc(100%/9 + 1px);background:var(--papel);transform-origin:50% 0}
+@media (hover:hover){.fx .fachadas figure:hover .foto>img{transform:scale(1.05)}}
+.riel{position:relative;margin-top:48px;padding-left:48px}
+.riel ul{margin-top:0}
+.riel::before,.riel>i{content:"";position:absolute;left:10px;top:0;bottom:0;width:3px;border-radius:3px;background:#cbd8e5}
+.riel>i{background:#2d9bf0;box-shadow:0 0 12px 1px rgb(45 155 240/.6);transform-origin:50% 0}
+.riel li{position:relative}
+.riel li::before{content:"";position:absolute;left:-46px;top:9px;width:19px;height:19px;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 3px #cbd8e5;transition:background-color .4s var(--curva),box-shadow .4s var(--curva)}
+.riel li.viva::before{background:#fff;box-shadow:inset 0 0 0 5px #2d9bf0,0 0 16px 3px rgb(45 155 240/.55)}
+.riel li>*{opacity:.45;transition:opacity .6s var(--curva)} .riel li.viva>*{opacity:1}
+.dato{font-variant-numeric:tabular-nums}
+.foco{position:absolute;left:0;top:0;width:560px;height:560px;opacity:0;pointer-events:none;background:radial-gradient(closest-side,rgb(190 225 255/.62),rgb(110 180 255/.24) 45%,transparent);mix-blend-mode:screen}
+.chispas{position:absolute;width:0;height:0;pointer-events:none;--c:#2d9bf0}
+.linea .chispas{--c:#d8f1ff}
+.aro{position:absolute;left:-16px;top:-16px;width:32px;height:32px;border-radius:50%;border:2px solid var(--c)}
+.chispa{position:absolute;left:-2px;top:-2px;width:5px;height:5px;border-radius:50%;background:var(--c);box-shadow:0 0 8px 2px rgb(45 155 240/.7)}
+.pulso{position:absolute;right:18px;top:0;width:7px;height:160px;border-radius:8px;opacity:0;background:#fff;box-shadow:0 0 24px 8px #6cc4ff}
+
+/* Botón de agendar: la clavija entra en la toma y la energía inunda el botón desde ahí */
+.enchufe{flex:none;overflow:hidden;fill:currentColor;transition:color .3s var(--curva)}
+.enchufe .hilo{fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round}
+.enchufe g{transition:transform .5s var(--curva)}
+.btn.claro .enchufe{color:var(--azul)}
+.energia{transition:color .15s var(--curva),transform .3s var(--curva)}
+.btn.energia::before{background:var(--azul-hondo);clip-path:circle(0 at calc(100% - 50px) 50%);transition:clip-path .8s var(--curva)}
+.btn.claro.energia::before{background:var(--azul-fino)}
+@property --giro{syntax:"<angle>";inherits:false;initial-value:0deg}
+@keyframes fluye{to{--giro:360deg}}
+.energia::after{content:"";position:absolute;inset:-7px;z-index:-2;border-radius:14px;opacity:0;filter:blur(13px);background:conic-gradient(from var(--giro),#2d9bf0,#bfe9ff 12%,#2d9bf0 26%,rgb(45 155 240/.25) 42%,#5cb9ff 56%,#e3f6ff 66%,#2d9bf0 80%,rgb(45 155 240/.3) 92%,#2d9bf0);transition:opacity .7s var(--curva)}
+.arcos{position:absolute;left:-40px;top:-40px;z-index:1;pointer-events:none}
+.energia:is(:hover,:focus-visible,.conecta)::before{clip-path:circle(130% at calc(100% - 50px) 50%);transition-delay:.2s}
+.energia:is(:hover,:focus-visible,.conecta)::after{opacity:.95;transition-delay:.45s;animation:fluye 3s linear infinite}
+.energia:is(:hover,:focus-visible,.conecta),.energia:is(:hover,:focus-visible,.conecta) .enchufe{color:#fff;transition-delay:.22s,0s}
+.energia:is(:hover,:focus-visible,.conecta) .enchufe{color:#ffe3a0}
+.energia:is(:hover,:focus-visible,.conecta) .clavija{transform:translateX(7px)}
+.energia:is(:hover,:focus-visible,.conecta) .toma{transform:translateX(-7px)}
+
+/* Portada: se queda fija mientras la energía recorre el edificio */
+.portada{height:240vh;background:var(--noche);color:#fff}
+.fija{position:sticky;top:0;height:100vh;height:100svh;min-height:560px;overflow:hidden}
+.escena{position:absolute;right:0;bottom:0;aspect-ratio:16/9;width:max(100vw,177.78vh);container-type:inline-size}
+.plano{position:absolute;inset:0;will-change:transform}
+.plano>img{position:absolute;inset:0;width:100%;height:100%;display:block}
+.medio{transform-origin:50% 100%} .frente{transform-origin:78% 100%}
+.luz{position:absolute;overflow:hidden;opacity:0;transition:opacity .7s var(--curva)}
+.luz img{position:absolute;max-width:none}
+.luz.si{opacity:1}
+.garaje{-webkit-mask-image:linear-gradient(90deg,transparent,#000 14%);mask-image:linear-gradient(90deg,transparent,#000 14%)}
+.cable{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.cable path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.cable .base{stroke:#8fb4d6;stroke-opacity:.28;stroke-width:2}
+.cable .halo{stroke:#2d9bf0;stroke-opacity:.35;stroke-width:9}
+.cable .viva{stroke:#c9ebff;stroke-width:2.6}
+.cable circle{fill:#fff;filter:drop-shadow(0 0 6px #6cc4ff) drop-shadow(0 0 14px #2d9bf0)}
+
+.texto{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;justify-content:center;gap:24px;width:min(680px,48vw);padding:88px 0 30vh clamp(24px,5vw,96px)}
+.texto h1{font-size:clamp(36px,min(4.4vw,7.4vh),60px);line-height:1.05}
+.texto p{font-size:18px;line-height:28px;max-width:54ch;font-weight:500;color:#eef5fc}
+.texto .prueba{font-size:14px;line-height:20px;color:#fff}
+.texto .btn{align-self:flex-start}
+
+/* Agenda: una frase que se completa y un edificio que se enciende con cada dato */
+.agenda{background:var(--noche);color:#fff;overflow:hidden}
+.agenda-in{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(40px,6vw,96px);align-items:end;max-width:1312px;margin:auto;padding:96px clamp(24px,5vw,96px) 0}
+.agenda-txt{padding-bottom:96px;align-self:start}
+.agenda h2{font-size:clamp(30px,3.4vw,48px);line-height:1.08}
+.agenda form,.listo{display:grid;grid-template-columns:minmax(0,1fr);gap:40px}
+.agenda input{scroll-margin-top:140px}
+.listo{gap:24px}
+.intro{display:grid;gap:16px}
+.intro p,.listo>p{color:#b9c9da;max-width:52ch}
+.bloque{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;border:0;padding:0;min-width:0}
+.renglon{font-size:30px;line-height:48px;font-weight:500;letter-spacing:-.01em;padding:0;text-wrap:wrap}
+.renglon input{max-width:100%;min-width:5ch;field-sizing:content;padding:0 2px;border:0;border-radius:0;background:linear-gradient(#6cc4ff,#6cc4ff) 0 100%/0 3px no-repeat,linear-gradient(#4b6079,#4b6079) 0 100%/100% 2px no-repeat;color:#ffe3a0;font:inherit;letter-spacing:inherit;caret-color:#6cc4ff;transition:background-size .6s var(--curva)}
+@supports not (field-sizing:content){.renglon input{width:11em}}
+.renglon input::placeholder{color:#8da3ba;opacity:1}
+.renglon input:hover{background-size:0 3px,100% 3px}
+.renglon input:focus{outline:none;background-size:100% 3px,100% 2px}
+.renglon input[aria-invalid=true]{background-image:linear-gradient(#6cc4ff,#6cc4ff),linear-gradient(#ff9d8c,#ff9d8c)}
+.error{color:#ffb3a6;font-size:14px;line-height:20px;font-weight:500}
+.error:empty{display:none}
+.op{position:relative;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr))}
+.op::before,.op>i{content:"";position:absolute;left:0;bottom:0;height:3px;border-radius:3px}
+.op::before{right:0;background:#2b405a}
+.op>i{width:calc(100%/var(--n));background:#d8f1ff;box-shadow:0 0 14px 2px #2d9bf0;opacity:0;transform:translateX(calc(var(--i,0)*100%));transition:transform .6s var(--curva),opacity .4s var(--curva)}
+.op>i::after{content:"";position:absolute;left:0;right:0;bottom:0;height:72px;background:linear-gradient(to top,rgb(76 170 250/.34),transparent)}
+.op.con>i{opacity:1}
+.op label{position:relative;display:grid;place-items:center;align-content:center;min-height:56px;padding:4px 4px 8px;text-align:center;font-size:18px;line-height:24px;font-weight:500;color:#a9bccf;cursor:pointer;transition:color .3s var(--curva)}
+.op label:hover,.op label:has(:checked){color:#fff}
+.op label:has(:focus-visible){outline:3px solid var(--rayo);outline-offset:2px;border-radius:var(--r-control)}
+.op input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.dias label{min-height:104px}
+.dias small{font-size:14px;line-height:20px}
+.dias strong{font-size:36px;line-height:40px;font-weight:600;letter-spacing:-.02em}
+.cierre{display:flex;flex-wrap:wrap;align-items:center;gap:16px 24px}
+.agenda .nota{color:#a9bccf}
+.agenda .btn.sec{background:#1d324d;color:#fff}.agenda .btn.sec::before{background:#2b456a}
+.resumen{position:relative;white-space:pre-line;max-width:440px;padding:16px 24px;border-radius:2px 12px 12px 12px;background:#d9fdd3;color:#14301a}
+.resumen::before{content:"";position:absolute;left:-10px;top:0;border:solid transparent;border-width:0 0 14px 11px;border-right:0;border-top:14px solid #d9fdd3;border-bottom:0}
+.resumen::first-line{font-weight:600}
+.mio{--gy:30px;--gx:16px;--losa:18px;position:relative;container-type:inline-size;width:100%;max-width:440px;justify-self:end;overflow:hidden;background:#33241f url(img/ladrillo.webp) 0 0/112px auto}
+.letrero{position:relative;display:grid;place-items:center start;min-height:88px;padding:12px 48px 28px 24px}
+.letrero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:var(--losa);background:#4a5058 url(img/losa.webp) 50% 0/auto 100%;box-shadow:0 4px 8px rgb(0 0 0/.45)}
+.letrero span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:24px;line-height:32px;font-weight:600;color:#9a8d86;transition:color .5s var(--curva),text-shadow .5s var(--curva)}
+.letrero.on span{color:#fff1cf;text-shadow:0 0 18px rgb(255 196 110/.9),0 0 4px rgb(255 214 150/.6)}
+.mio-ventanas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gy) var(--gx);padding:20px 48px 24px 24px}
+.mio .ancha{aspect-ratio:2.58}
+.mio .luz-apto{opacity:0;transition:opacity .4s var(--curva)}
+.mio .cortina{transform:translateY(-102%);transition:transform .6s var(--curva)}
+.mio .on .luz-apto{opacity:1;animation:prende .6s ease-out}
+.mio .on .cortina{transform:none;transition:transform .8s var(--curva) .25s}
+@keyframes prende{0%{opacity:0}30%{opacity:.9}55%{opacity:.25}100%{opacity:1}}
+.mio .cortina p{width:100%;min-width:0;text-align:center;color:var(--tinta)}
+.mio .cortina small{display:block;font-size:12px;line-height:16px;color:#5b4a2c}
+.mio .cortina span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:18px;line-height:24px;font-weight:600}
+.mio .cortina{padding-inline:4%}.mio .cortina span{font-size:clamp(14px,4.3cqw,18px)}
+.mio .ancha .cortina span{font-size:24px;line-height:32px}
+.mio-garaje{position:relative;aspect-ratio:660/236;background:url(img/garaje-off.webp) 0 0/100% 100%}
+.mio-garaje-luz{position:absolute;inset:0;opacity:0;background:url(img/garaje-on.webp) 0 0/100% 100%}
+.mio.lleno .mio-garaje-luz{opacity:1;animation:prende .7s ease-out .9s backwards}
+.mio>i{--alto:35.76cqw;position:absolute;background:#c9ebff;box-shadow:0 0 12px 2px #2d9bf0;transition:transform .8s var(--curva)}
+.mio .t1{right:18px;top:0;bottom:calc(var(--alto)*.91 - 3px);width:3px;transform-origin:top;transform:scaleY(var(--k,0))}
+.mio .t2{left:85.9%;right:18px;bottom:calc(var(--alto)*.91 - 3px);height:3px;transform-origin:right;transform:scaleX(0)}
+.mio .t3{left:85.9%;width:3px;bottom:calc(var(--alto)*.48);height:calc(var(--alto)*.43);transform-origin:top;transform:scaleY(0)}
+.mio.lleno .t2{transform:none;transition:transform .3s var(--curva) .5s}
+.mio.lleno .t3{transform:none;transition:transform .3s var(--curva) .75s}
+.mio .chispas{--c:#d8f1ff}
+
+.barra nav{display:flex;gap:24px}
+.barra nav a{font-weight:500;font-size:14px;line-height:40px;text-decoration:none;border-radius:4px}
+.barra nav a:hover{color:var(--azul)}
+.ancho{max-width:1312px;margin:auto;padding:96px clamp(24px,5vw,96px)}
+.ancho h2{font-size:clamp(30px,3.4vw,48px);line-height:1.08;max-width:18ch}
+section[id]{scroll-margin-top:0}
+.frase{background:var(--noche);color:#fff}
+.frase p{font-size:clamp(30px,4.6vw,60px);line-height:1.12;font-weight:600;letter-spacing:-.02em;max-width:19ch;text-wrap:balance}
+.frase i{font-style:normal;opacity:.3;transition:opacity .6s var(--curva)} .frase i.si{opacity:1}
+.obra{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:64px;align-items:end}
+.obra .grande{width:100%;height:auto;aspect-ratio:4/5;max-height:720px;object-fit:cover;border-radius:var(--r-foto);display:block}
+.obra>div{display:grid;gap:24px}
+.obra p{color:var(--gris);max-width:48ch}
+.par{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:480px}
+.par img{width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;border-radius:var(--r-foto);display:block}
+.par figcaption{margin-top:8px;font-size:14px;line-height:20px;color:var(--gris)}
+.lineas{background:var(--suave)}
+.lineas ul{list-style:none;padding:0;margin-top:48px;display:grid;gap:48px}
+.lineas li{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,5fr) minmax(0,3fr);gap:32px;align-items:baseline}
+.lineas h3{font-size:30px;line-height:36px;font-weight:600;letter-spacing:-.01em}
+.lineas p{color:var(--gris);max-width:52ch}
+.dato{font-size:18px;line-height:28px;font-weight:600;color:var(--azul-osc)}
+.fachadas{margin-top:48px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:40px 16px}
+.fachadas figure{grid-column:span 2}
+.fachadas figure:first-child{grid-column:span 4}
+.fachadas img{width:100%;height:auto;aspect-ratio:1200/630;object-fit:cover;border-radius:var(--r-foto);display:block}
+.fachadas figure:nth-child(-n+2) img{aspect-ratio:auto;height:clamp(300px,31vw,420px)}
+.fachadas figure:first-child img{object-position:50% 45%}
+.fachadas figcaption{margin-top:12px;font-weight:600}
+.fachadas figcaption span{display:block;font-weight:400;color:var(--gris)}
+.clientes{background:var(--noche);color:#fff;overflow:hidden}
+.clientes .ancho{padding-bottom:0}
+.cab{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:32px;margin-bottom:48px}
+.filtros{display:flex;flex-wrap:wrap;gap:8px}
+.filtros button{min-height:44px;padding:8px 16px;border:0;border-radius:var(--r-control);background:#1b2d47;color:#fff;font:500 14px/20px Manrope,sans-serif;cursor:pointer;transition:background-color .3s var(--curva),color .3s var(--curva),transform .3s var(--curva)}
+.filtros button:hover{background:#29415f}.filtros button:active{transform:scale(.98)}
+.filtros button[aria-pressed=true]{background:#ffe9bd;color:#2a1d05}
+.filtros span{opacity:.75;font-variant-numeric:tabular-nums}
+.torre{--lado:44px;--gx:20px;--gy:36px;--losa:22px;position:relative;overflow:hidden;padding:calc(var(--gy) + 8px) var(--lado) 0 24px;background:#33241f url(img/ladrillo.webp) 0 0/112px auto}
+.ventanas{list-style:none;padding:0;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:var(--gy) var(--gx);grid-auto-flow:dense}
+.ventana{position:relative;aspect-ratio:1.24;cursor:pointer}
+.ancha{grid-column:span 2;aspect-ratio:auto}
+.ventana,.luz-apto{background:url(img/aptos.webp) calc(var(--a)*100%/7) 100%/800% 200%}
+.ancha,.ancha .luz-apto{background-image:url(img/aptos-anchos.webp);background-size:200% 200%;background-position-x:calc(var(--a)*100%)}
+.luz-apto{position:absolute;inset:0;background-position-y:0!important;box-shadow:0 0 36px rgb(255 190 105/.3)}
+.cristal{position:absolute;inset:4.5% 4% 5%;overflow:hidden}
+.cortina{height:72%;display:grid;place-items:center;padding:5% 8%;background:#fff5e0;box-shadow:inset 0 -3px 0 #d9c49a,inset 0 0 18px rgb(255 196 110/.45)}
+.ancha .cortina{padding:3% 8%}
+.cortina>svg{width:100%;height:100%;min-height:0;mix-blend-mode:multiply}
+.ventana::after,.torre::before{content:"";position:absolute;left:-100vw;right:-100vw;top:calc(100% + (var(--gy) - var(--losa))/2);height:var(--losa);background:#4a5058 url(img/losa.webp) 50% 0/auto 100%;box-shadow:0 4px 8px rgb(0 0 0/.45);pointer-events:none}
+.torre::before{top:0}
+.planta{position:relative;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px;align-items:center;margin-top:calc((var(--gy) + var(--losa))/2)}
+.aviso{display:grid;justify-items:start;gap:24px;padding:24px 0 24px 8px}
+.aviso h3{font-size:30px;line-height:36px;font-weight:600;letter-spacing:-.01em;max-width:14ch;text-wrap:balance}
+.cochera{position:relative;aspect-ratio:660/236;background:url(img/garaje-off.webp) 0 0/100% 100%}
+.cochera-luz{position:absolute;inset:0;background:url(img/garaje-on.webp) 0 0/100% 100%}
+.linea i{position:absolute;background:#c9ebff;box-shadow:0 0 12px 2px #2d9bf0}
+.linea i:nth-child(1){right:20px;top:0;width:3px;transform-origin:top}
+.linea i:nth-child(2){right:20px;height:3px;transform-origin:right}
+.linea i:nth-child(3){width:3px;transform-origin:top}
+.torre.js .luz-apto,.torre.js .cochera-luz{opacity:0}
+.torre.js .linea i:nth-child(odd){transform:scaleY(0)}.torre.js .linea i:nth-child(2){transform:scaleX(0)}
+.dudas{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:64px}
+details{border-bottom:1px solid #d8e1ea}
+summary{display:flex;justify-content:space-between;gap:24px;padding:24px 0;font-size:18px;line-height:28px;font-weight:600;cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary svg{flex:none;width:24px;height:28px;stroke:var(--azul);stroke-width:2;stroke-linecap:round;fill:none;transition:transform .5s var(--curva)}
+details[open] summary svg{transform:rotate(45deg)}
+details p{padding-bottom:24px;color:var(--gris);max-width:60ch}
+.nota{font-size:14px;line-height:20px;color:var(--gris)}
+.acciones{display:flex;flex-wrap:wrap;gap:12px}
+[hidden]{display:none!important}
+.pie{padding:24px clamp(24px,5vw,96px);background:var(--noche);color:#c9d6e4;font-size:14px;line-height:20px}
+
+@media (max-width:1000px){.ventanas{grid-template-columns:repeat(6,minmax(0,1fr))}}
+@media (max-width:800px),(max-aspect-ratio:1/1){
+  .portada{height:210vh}
+  .fija{display:flex;flex-direction:column;min-height:600px}
+  .texto{order:0;height:auto;width:100%;padding:32px 24px;gap:16px;justify-content:flex-start}
+  .texto h1{font-size:36px;line-height:40px}
+  .texto p{font-size:16px;line-height:24px}
+  .marco{position:relative;flex:1;min-height:240px;overflow:hidden}
+  .escena{width:auto;height:max(100%,56vw);right:auto;left:50%;transform:translateX(-72%)}
+  .dudas,.obra{grid-template-columns:minmax(0,1fr);gap:40px}
+  .ancho{padding-block:96px 48px}
+  .agenda-in{grid-template-columns:minmax(0,1fr);gap:0}.agenda-txt{padding-bottom:64px}.mio{justify-self:center}
+  .lineas li{grid-template-columns:minmax(0,1fr);gap:8px}
+  .fachadas{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 16px}
+  .fachadas figure{grid-column:span 1}.fachadas figure:first-child{grid-column:1/-1}
+  .fachadas figure:nth-child(-n+2) img{height:auto;aspect-ratio:1200/630}
+  .cab{margin-bottom:32px}
+  .riel{padding-left:40px}.riel>i,.riel::before{left:8px}.riel li::before{left:-40px}
+  .barra nav{display:none}
+}
+@media (max-width:560px){
+  .barra{width:calc(100% - 32px);justify-content:space-between}
+  .ventanas{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .torre{--lado:28px;--gx:10px;--gy:26px;--losa:14px;padding-left:12px;margin-inline:-8px}.linea i:nth-child(1),.linea i:nth-child(2){right:12px}.pulso{right:10px}
+  .planta{grid-template-columns:minmax(0,1fr);gap:8px;margin-right:0}
+  .renglon{font-size:24px;line-height:40px}.op label{font-size:16px}.dias strong{font-size:30px;line-height:36px}
+  .fachadas figure:first-child img{aspect-ratio:4/3;height:auto}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .portada{height:auto}.fija{position:relative}
+  .luz,.btn,.btn.energia::before,.btn::before,.energia::after,.enchufe,.enchufe g,.renglon input,.op>i,.op label,.mio *,.frase i,summary svg,.filtros button{transition:none!important}
+  .mio .luz-apto,.mio-garaje-luz,.energia::after{animation:none!important}
+}
+</style>
+</head>
+<body>
+<a class="saltar" href="#agendar">Ir a agendar la visita</a>
+<header class="barra">
+  <img src="img/logo.png" width="80" height="40" alt="JVTEL Redes y Comunicaciones">
+  <nav aria-label="Secciones"><a href="#servicios">Servicios</a><a href="#proyectos">Proyectos</a><a href="#preguntas">Preguntas</a></nav>
+  <a class="btn" href="#agendar">Agendar visita</a>
+</header>
+
+<main>
+<section class="portada" id="portada" aria-labelledby="titulo">
+  <div class="fija">
+    <div class="marco" aria-hidden="true">
+      <div class="escena">
+        <div class="plano"><img src="img/cielo.webp" alt=""></div>
+        <div class="plano medio"><img src="img/medio.webp" alt=""></div>
+        <div class="plano frente">
+          <img src="img/fg-off.webp" alt="">
+          <div id="luces"></div>
+          <svg class="cable" viewBox="0 0 1600 900">
+            <path class="base" d="M-20 822 L912 838 V674 H1338 V758"/>
+            <path class="halo" d="M-20 822 L912 838 V674 H1338 V758"/>
+            <path class="viva" d="M-20 822 L912 838 V674 H1338 V758"/>
+            <path class="base s" d="M1012 674 V-10"/>
+            <path class="halo s" d="M1012 674 V-10"/>
+            <path class="viva s" d="M1012 674 V-10"/>
+            <circle r="5"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+    <div class="texto">
+      <h1 id="titulo">Su edificio, listo para cargar carros eléctricos</h1>
+      <p>Revisamos la capacidad eléctrica, diseñamos la instalación y le entregamos la cotización. Todo empieza con una visita técnica.</p>
+      <a class="btn claro energia" href="#agendar">Agendar visita técnica<svg class="enchufe" viewBox="0 0 52 24" width="52" height="24" aria-hidden="true"><g class="clavija"><path class="hilo" d="M-10 12h22M18 9h6M18 15h6"/><path d="M19 5h-3a7 7 0 0 0 0 14h3z"/></g><g class="toma"><path class="hilo" d="M40 12h22"/><path d="M33 5h3a7 7 0 0 1 0 14h-3z"/></g></svg></a>
+      <p class="prueba">Desde el año 2000 en redes eléctricas, con clientes como Constructora Bolívar, Amarilo y Bancolombia.</p>
+    </div>
+  </div>
+</section>
+
+<section class="frase" aria-label="Cómo trabajamos"><div class="ancho"><p id="frase">Primero se mide. Después se instala. Así cada vecino carga su carro sin afectar a los demás.</p></div></section>
+
+<section class="ancho obra" aria-labelledby="t-obra">
+  <img class="grande" src="img/cargador.webp" loading="lazy" width="960" height="1200" alt="Cargador instalado en la columna de un parqueadero, con su caja de control y la tubería metálica">
+  <div>
+    <h2 id="t-obra">Así queda en el parqueadero</h2>
+    <p>El cargador va montado en la columna, con su caja de control al lado y la tubería protegida hasta el techo.</p>
+    <div class="par">
+      <figure><img src="img/tablero.webp" loading="lazy" width="276" height="470" alt="Tablero eléctrico con barrajes e interruptores"><figcaption>Tablero eléctrico</figcaption></figure>
+      <figure><img src="img/ducteria.webp" loading="lazy" width="276" height="470" alt="Tubería metálica que llega a los gabinetes"><figcaption>Tubería y gabinetes</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="lineas" id="servicios" aria-labelledby="t-serv"><div class="ancho">
+  <h2 id="t-serv">Un solo equipo para toda la infraestructura</h2>
+  <ul>
+    <li><h3>Movilidad eléctrica</h3><p>Cargadores para casas, edificios, empresas y electrolineras. Evaluación técnica, diseño, instalación y posventa.</p><div class="dato">De 7,2 a 180 kW</div></li>
+    <li><h3>Energía</h3><p>Redes eléctricas, plantas, UPS e iluminación para que el edificio no se detenga cuando falla la red.</p><div class="dato">Plantas de 12 a 2000 kVA</div></li>
+    <li><h3>Redes y datos</h3><p>Cableado estructurado certificado, redes inalámbricas y centros de datos.</p><div class="dato">Centros de datos con guía TIA 942</div></li>
+  </ul>
+</div></section>
+
+<section class="ancho" id="proyectos" aria-labelledby="t-proy">
+  <h2 id="t-proy">Clínicas, bancos y bodegas han confiado en JVTEL</h2>
+  <div class="fachadas">
+    <figure><img src="img/cafam.webp" loading="lazy" width="1200" height="630" alt="Fachada de la Clínica Cafam de la calle 93"><figcaption>Clínica Cafam Calle 93<span>Salud</span></figcaption></figure>
+    <figure><img src="img/bancolombia.webp" loading="lazy" width="800" height="420" alt="Edificio Bancolombia visto desde el aire"><figcaption>Edificio Bancolombia<span>Financiero</span></figcaption></figure>
+    <figure><img src="img/oncologia.webp" loading="lazy" width="800" height="420" alt="Fachada del Centro Nacional de Oncología"><figcaption>Centro Nacional de Oncología<span>Salud</span></figcaption></figure>
+    <figure><img src="img/olaya.webp" loading="lazy" width="800" height="420" alt="Centro Policlínico del Olaya"><figcaption>Policlínico del Olaya<span>Salud</span></figcaption></figure>
+    <figure><img src="img/panalpina.webp" loading="lazy" width="800" height="420" alt="Muelles de carga de Panalpina"><figcaption>Panalpina<span>Logística</span></figcaption></figure>
+  </div>
+</section>
+
+<section class="clientes" id="clientes" aria-labelledby="t-cli"><div class="ancho">
+  <div class="cab">
+    <h2 id="t-cli">Cada ventana es un cliente</h2>
+    <div class="filtros" role="group" aria-label="Encender por sector"><button type="button" data-f="todos" aria-pressed="true">Todos <span>41</span></button><button type="button" data-f="constructoras" aria-pressed="false">Constructoras <span>9</span></button><button type="button" data-f="comercio" aria-pressed="false">Comercio e industria <span>15</span></button><button type="button" data-f="bancos" aria-pressed="false">Bancos <span>10</span></button><button type="button" data-f="salud" aria-pressed="false">Salud <span>7</span></button></div>
+  </div>
+  <div class="torre" id="torre">
+    <ul class="ventanas" id="ventanas">
+      <li class="ventana" data-s="comercio" style="--a:2"><div class="luz-apto"></div><div class="cristal"><div class="cortina"><svg viewBox="0 0 128 67" role="img" aria-label="Oxxo"><svg width="128" height="67" viewBox="247 50 128 67"><image href="img/cl-comercio.webp" width="1024" height="380"/></svg></svg></div></div></li>
+      <li class="ventana" data-s="constructoras" style="--a:5"><div class="luz-apto"></div><div class="cristal"><div class="cortina"><svg viewBox="0 0 210 69" role="img" aria-label="Equánime"><svg width="210" height="69" viewBox="390 193 210 69"><image href="img/cl-constructoras.webp" width="1024" height="380"/></svg></svg></div></div></li>
+      <li class="ventana" data-s="comercio" style="--a:0"><div class="luz-apto"></div><div class="cristal"><div class="cortina"><svg viewBox="0 0 161 42" role="img" aria-label="Motovalle"><svg width="161" height="42" viewBox="776 126 161 42"><image href="img/cl-comercio.webp" width="1024" height="380"/></svg></svg></div></div></li>
+      <li class="ventana" data-s="constructoras" style="--a:7"><div class="luz-apto"></div><div class="cristal"><div class="cortina"><svg viewBox="0 0 220 61" role="img" aria-label="Las Galias"><svg width="220" height="61" viewBox="428 295 220 61"><image href="img/cl-constructoras.webp" width="1024" height="380"/></svg></svg></div></div></li>
+      <li class="ventana" data-s="bancos" style="--a:3"><div class="luz-apto"></div><div class="cristal"><div class="cortina"><svg viewBox="0 0 228 61" role="img" aria-label="Bancolombia"><svg width="228" height="61" viewBox="128 28 228 61"><image href="img/cl-bancos.webp" width="1024" height="380"/></svg></svg></div></div></li>
+      <li class="ventana" data-s="bancos" style="--a:6"><div class="luz-apto"></div><div class="cristal"><div class="cortina"><svg viewBox="0 0 214 79" role="img" aria-label="Banco de Occidente"><svg width="214" height="79" viewBox="389 103 214 79"><image href="img/cl-bancos.webp" width="1024" height="380"/></svg></svg></div></div></li>
+      <li class="ventana" data-s="bancos" style="--a:1"><div class="luz-apto"></div><div class="cristal"><div class="cortina"><svg viewBox="0 0 212 42" role="img" aria-label="Scotiabank"><svg width="212" height="42" viewBox="436 225 212 42"><image href="img/cl-bancos.webp" width="1024" height="380"/></svg></svg></div></div></li>
+      <li class="ventana" data-s="comercio" style="--a:4"><div class="luz-apto"></div><div class="cristal"><div class="cortina"><svg viewBox="0 0 183 52" role="img" aria-label="Andrés Exprés"><svg width="183" height="52" viewBox="505 180 183 52"><image href="img/cl-comercio.webp" width="1024" height="380"/></svg></svg></div></div></li>
+      <li class="ventana" data-s="constructoras" style="--a:5"><div class="luz-apto"></div><div class="cristal"><div class="cortina"><svg viewBox="0 0 221 70" role="img" aria-label="Ingeurbe"><svg width="221" height="70" viewBox="127 286 221 70"><image href="img/cl-constructoras.webp" width="1024" height="380"/></svg></svg></div></div></li>
+      <li class="ventana" data-s="comercio" style="--a:3"><div class="luz-apto"></div><div class="cristal"><div class="cortina"><svg viewBox="0 0 121 108" role="img" aria-label="Unicentro Bogotá"><svg width="121" height="108" viewBox="629 48 121 108"><image href="img/cl-comercio.webp" width="1024" height="380"/></svg></svg></div></div></li>
+      <li class="ventana" data-s="salud" style="--a:4"><div class="luz-apto"></div><div class="cristal"><div class="cortina"><svg viewBox="0 0 255 60" role="img" aria-label="Clínica Los Nogales"><svg width="255" height="60" viewBox="457 147 255 60"><image href="img/cl-salud.webp" width="1024" height="380"/></svg></svg></div></div></li>
+      <li class="ventana" data-s="comercio" style="--a:0"><div class="luz-apto"></div><div class="cristal"><div class="cortina"><svg viewBox="0 0 149 42" role="img" aria-label="Koaj"><svg width="149" height="42" viewBox="682 266 149 42"><image href="img/cl-comercio.webp" width="1024" height="380"/></svg></svg></div></div></li>
+      <li class="ventana" data-s="bancos" style="--a:6"><div class="luz-apto"></div><div class="cristal"><div class="cortina"><svg viewBox="0 0 144 44" role="img" aria-label="Citibank"><svg width="144" height="44" viewBox="128 295 144 44"><image href="img/cl-bancos.webp" width="1024" height="380"/></svg></svg></div></div></li>
+      <li class="ventana" data-s="comercio" style="--a:2"><div class="luz-apto"></div><div class="cristal"><div class="cortina"><svg viewBox="0 0 178 42" role="img" aria-label="Panalpina"><svg width="178" height="42" viewBox="299 275 178 42"><image href="img/cl-comercio.webp" width="1024" height="380"/></svg></svg></div></div></li>
+      <li class="ventana ancha" data-s="bancos" style="--a:0"><div class="luz-apto"></div><div class="cristal"><div class="cortina"><svg viewBox="0 0 309 48" role="img" aria-label="AV Villas"><svg width="309" height="48" viewBox="394 44 309 48"><image href="img/cl-bancos.webp" width="1024" height="380"/></svg></svg></div></div></li>
+      <li class="ventana" data-s="bancos" style="--a:7"><div class="luz-apto"></div><div class="cristal"><div class="cortina"><svg viewBox="0 0 144 81" role="img" aria-label="Colpatria"><svg width="144" height="81" viewBox="754 26 144 81"><image href="img/cl-bancos.webp" width="1024" height="380"/></svg></svg></div></div></li>
+      <li class="ventana" data-s="comercio" style="--a:1"><div class="luz-apto"></div><div class="cristal"><div class="cortina"><svg viewBox="0 0 142 50" role="img" aria-label="Coca‑Cola"><svg width="142" height="50" viewBox="129 183 142 50"><image href="img/cl-comercio.webp" width="1024" height="380"/></svg></svg></div></div></li>
+      <li class="ventana" data-s="constructoras" style="--a:2"><div class="luz-apto"></div><div class="cristal"><div class="cortina"><svg viewBox="0 0 97 117" role="img" aria-label="Constructora Bolívar"><svg width="97" height="117" viewBox="129 24 97 117"><image href="img/cl-constructoras.webp" width="1024" height="380"/></svg></svg></div></div></li>
+      <li class="ventana" data-s="constructoras" style="--a:5"><div class="luz-apto"></div><div class="cristal"><div class="cortina"><svg viewBox="0 0 219 80" role="img" aria-label="Contein"><svg width="219" height="80" viewBox="633 164 219 80"><image href="img/cl-constructoras.webp" width="1024" height="380"/></svg></svg></div></div></li>
+      <li class="ventana" data-s="salud" style="--a:0"><div class="luz-apto"></div><div class="cristal"><div class="cortina"><svg viewBox="0 0 211 51" role="img" aria-label="Salud Total"><svg width="211" height="51" viewBox="126 250 211 51"><image href="img/cl-salud.webp" width="1024" height="380"/></svg></svg></div></div></li>
+      <li class="ventana" data-s="salud" style="--a:7"><div class="luz-apto"></div><div class="cristal"><div class="cortina"><svg viewBox="0 0 163 81" role="img" aria-label="Idime"><svg width="163" height="81" viewBox="390 240 163 81"><image href="img/cl-salud.webp" width="1024" height="380"/></svg></svg></div></div></li>
+      <li class="ventana" data-s="comercio" style="--a:3"><div class="luz-apto"></div><div class="cristal"><div class="cortina"><svg viewBox="0 0 208 57" role="img" aria-label="Gran Parrilla Boyacense"><svg width="208" height="57" viewBox="728 182 208 57"><image href="img/cl-comercio.webp" width="1024" height="380"/></svg></svg></div></div></li>
+      <li class="ventana" data-s="constructoras" style="--a:6"><div class="luz-apto"></div><div class="cristal"><div class="cortina"><svg viewBox="0 0 135 107" role="img" aria-label="Amarilo"><svg width="135" height="107" viewBox="287 34 135 107"><image href="img/cl-constructoras.webp" width="1024" height="380"/></svg></svg></div></div></li>
+      <li class="ventana" data-s="comercio" style="--a:1"><div class="luz-apto"></div><div class="cristal"><div class="cortina"><svg viewBox="0 0 144 57" role="img" aria-label="Kellogg’s"><svg width="144" height="57" viewBox="129 257 144 57"><image href="img/cl-comercio.webp" width="1024" height="380"/></svg></svg></div></div></li>
+      <li class="ventana" data-s="comercio" style="--a:4"><div class="luz-apto"></div><div class="cristal"><div class="cortina"><svg viewBox="0 0 134 48" role="img" aria-label="Postobón"><svg width="134" height="48" viewBox="515 260 134 48"><image href="img/cl-comercio.webp" width="1024" height="380"/></svg></svg></div></div></li>
+      <li class="ventana" data-s="comercio" style="--a:5"><div class="luz-apto"></div><div class="cristal"><div class="cortina"><svg viewBox="0 0 173 42" role="img" aria-label="Sofasa"><svg width="173" height="42" viewBox="306 191 173 42"><image href="img/cl-comercio.webp" width="1024" height="380"/></svg></svg></div></div></li>
+      <li class="ventana" data-s="constructoras" style="--a:3"><div class="luz-apto"></div><div class="cristal"><div class="cortina"><svg viewBox="0 0 144 124" role="img" aria-label="Integra"><svg width="144" height="124" viewBox="484 26 144 124"><image href="img/cl-constructoras.webp" width="1024" height="380"/></svg></svg></div></div></li>
+      <li class="ventana ancha" data-s="constructoras" style="--a:1"><div class="luz-apto"></div><div class="cristal"><div class="cortina"><svg viewBox="0 0 221 69" role="img" aria-label="Cemex"><svg width="221" height="69" viewBox="126 174 221 69"><image href="img/cl-constructoras.webp" width="1024" height="380"/></svg></svg></div></div></li>
+      <li class="ventana" data-s="comercio" style="--a:4"><div class="luz-apto"></div><div class="cristal"><div class="cortina"><svg viewBox="0 0 98 88" role="img" aria-label="Bavaria"><svg width="98" height="88" viewBox="129 49 98 88"><image href="img/cl-comercio.webp" width="1024" height="380"/></svg></svg></div></div></li>
+      <li class="ventana" data-s="comercio" style="--a:0"><div class="luz-apto"></div><div class="cristal"><div class="cortina"><svg viewBox="0 0 134 67" role="img" aria-label="Hilton Garden Inn"><svg width="134" height="67" viewBox="774 42 134 67"><image href="img/cl-comercio.webp" width="1024" height="380"/></svg></svg></div></div></li>
+      <li class="ventana" data-s="constructoras" style="--a:6"><div class="luz-apto"></div><div class="cristal"><div class="cortina"><svg viewBox="0 0 144 95" role="img" aria-label="Arc"><svg width="144" height="95" viewBox="689 45 144 95"><image href="img/cl-constructoras.webp" width="1024" height="380"/></svg></svg></div></div></li>
+      <li class="ventana ancha" data-s="salud" style="--a:0"><div class="luz-apto"></div><div class="cristal"><div class="cortina"><svg viewBox="0 0 247 69" role="img" aria-label="EPS Sura"><svg width="247" height="69" viewBox="129 54 247 69"><image href="img/cl-salud.webp" width="1024" height="380"/></svg></svg></div></div></li>
+      <li class="ventana ancha" data-s="bancos" style="--a:1"><div class="luz-apto"></div><div class="cristal"><div class="cortina"><svg viewBox="0 0 264 41" role="img" aria-label="Credifinanciera"><svg width="264" height="41" viewBox="128 225 264 41"><image href="img/cl-bancos.webp" width="1024" height="380"/></svg></svg></div></div></li>
+      <li class="ventana ancha" data-s="salud" style="--a:0"><div class="luz-apto"></div><div class="cristal"><div class="cortina"><svg viewBox="0 0 246 95" role="img" aria-label="Policlínico del Olaya"><svg width="246" height="95" viewBox="129 147 246 95"><image href="img/cl-salud.webp" width="1024" height="380"/></svg></svg></div></div></li>
+      <li class="ventana" data-s="comercio" style="--a:2"><div class="luz-apto"></div><div class="cristal"><div class="cortina"><svg viewBox="0 0 93 91" role="img" aria-label="Tugó"><svg width="93" height="91" viewBox="401 50 93 91"><image href="img/cl-comercio.webp" width="1024" height="380"/></svg></svg></div></div></li>
+      <li class="ventana" data-s="comercio" style="--a:7"><div class="luz-apto"></div><div class="cristal"><div class="cortina"><svg viewBox="0 0 91 90" role="img" aria-label="KFC"><svg width="91" height="90" viewBox="519 51 91 90"><image href="img/cl-comercio.webp" width="1024" height="380"/></svg></svg></div></div></li>
+      <li class="ventana" data-s="bancos" style="--a:1"><div class="luz-apto"></div><div class="cristal"><div class="cortina"><svg viewBox="0 0 223 65" role="img" aria-label="Colfondos"><svg width="223" height="65" viewBox="674 216 223 65"><image href="img/cl-bancos.webp" width="1024" height="380"/></svg></svg></div></div></li>
+      <li class="ventana" data-s="salud" style="--a:2"><div class="luz-apto"></div><div class="cristal"><div class="cortina"><svg viewBox="0 0 237 70" role="img" aria-label="Famisanar"><svg width="237" height="70" viewBox="596 240 237 70"><image href="img/cl-salud.webp" width="1024" height="380"/></svg></svg></div></div></li>
+      <li class="ventana ancha" data-s="bancos" style="--a:1"><div class="luz-apto"></div><div class="cristal"><div class="cortina"><svg viewBox="0 0 257 54" role="img" aria-label="Banco de Bogotá"><svg width="257" height="54" viewBox="639 141 257 54"><image href="img/cl-bancos.webp" width="1024" height="380"/></svg></svg></div></div></li>
+      <li class="ventana ancha" data-s="salud" style="--a:0"><div class="luz-apto"></div><div class="cristal"><div class="cortina"><svg viewBox="0 0 284 70" role="img" aria-label="Virrey Solís"><svg width="284" height="70" viewBox="446 54 284 70"><image href="img/cl-salud.webp" width="1024" height="380"/></svg></svg></div></div></li>
+      <li class="ventana" data-s="bancos" style="--a:5"><div class="luz-apto"></div><div class="cristal"><div class="cortina"><svg viewBox="0 0 227 37" role="img" aria-label="Davivienda"><svg width="227" height="37" viewBox="128 150 227 37"><image href="img/cl-bancos.webp" width="1024" height="380"/></svg></svg></div></div></li>
+    </ul>
+    <div class="planta">
+      <div class="aviso"><h3>El próximo edificio puede ser el suyo</h3><a class="btn claro energia" href="#agendar">Agendar visita técnica<svg class="enchufe" viewBox="0 0 52 24" width="52" height="24" aria-hidden="true"><g class="clavija"><path class="hilo" d="M-10 12h22M18 9h6M18 15h6"/><path d="M19 5h-3a7 7 0 0 0 0 14h3z"/></g><g class="toma"><path class="hilo" d="M40 12h22"/><path d="M33 5h3a7 7 0 0 1 0 14h-3z"/></g></svg></a></div>
+      <div class="cochera" role="img" aria-label="Garaje del edificio con un carro eléctrico conectado al cargador"><div class="cochera-luz"></div></div>
+    </div>
+    <div class="linea" aria-hidden="true"><i></i><i></i><i></i></div>
+  </div>
+</div></section>
+
+<section class="ancho dudas" id="preguntas" aria-labelledby="t-dudas">
+  <h2 id="t-dudas">Lo que suele preguntar el consejo</h2>
+  <div><details name="dudas" open><summary>¿Cuánto cuesta instalar un cargador en el edificio?<svg viewBox="0 0 24 28" aria-hidden="true"><path d="M12 7v14M5 14h14"/></svg></summary><p>Depende de la capacidad eléctrica disponible y de la distancia entre los contadores y el parqueadero. Por eso la cotización sale después de la visita.</p></details><details name="dudas"><summary>¿Qué recibe la administración?<svg viewBox="0 0 24 28" aria-hidden="true"><path d="M12 7v14M5 14h14"/></svg></summary><p>Un informe con el estado de los contadores y la capacidad del edificio, para presentarlo al consejo antes de decidir.</p></details><details name="dudas"><summary>¿Sirve para cualquier carro eléctrico?<svg viewBox="0 0 24 28" aria-hidden="true"><path d="M12 7v14M5 14h14"/></svg></summary><p>El cargador para hogar se ofrece con conector Tipo 1, Tipo 2 y GBT. En la visita se confirma cuál necesita cada residente.</p></details><details name="dudas"><summary>¿Se puede controlar cuánta energía usa?<svg viewBox="0 0 24 28" aria-hidden="true"><path d="M12 7v14M5 14h14"/></svg></summary><p>Sí. El equipo permite ajustar la corriente entre 6 y 40 amperios y programar el horario de carga desde el celular.</p></details></div>
+</section>
+
+<section class="agenda" id="agendar" aria-labelledby="t2"><div class="agenda-in">
+  <div class="agenda-txt">
+    <form id="form" novalidate>
+      <div class="intro"><h2 id="t2">Agende la visita a su edificio</h2>
+      <p>Un técnico mide la capacidad eléctrica, la administración recibe el informe y después llega la cotización.</p></div>
+      <div class="bloque">
+        <p class="renglon">Administro <input id="edificio" name="edificio" type="text" autocomplete="organization" aria-label="Nombre del edificio o conjunto" placeholder="nombre del edificio" required aria-describedby="e1"> en <input id="barrio" name="barrio" type="text" aria-label="Barrio" placeholder="barrio" required aria-describedby="e2"></p>
+        <p class="error" id="e1"></p><p class="error" id="e2"></p>
+      </div>
+      <fieldset class="bloque" aria-describedby="e4"><legend class="renglon">Los residentes han pedido cargadores:</legend><div class="op" id="cuantos" style="--n:4"></div><p class="error" id="e4"></p></fieldset>
+      <fieldset class="bloque" aria-describedby="e5"><legend class="renglon">Pueden venir el</legend><div class="op dias" id="dias" style="--n:5"></div><p class="error" id="e5"></p></fieldset>
+      <fieldset class="bloque" aria-describedby="e6"><legend class="renglon">a las</legend><div class="op" id="horas" style="--n:3"></div><p class="error" id="e6"></p></fieldset>
+      <div class="bloque">
+        <p class="renglon">y confirmar al <input id="tel" name="tel" type="tel" inputmode="tel" autocomplete="tel" aria-label="Su celular" placeholder="300 123 4567" required aria-describedby="e3"></p>
+        <p class="error" id="e3"></p>
+      </div>
+      <div class="cierre"><button class="btn claro energia" type="submit">Agendar visita técnica<svg class="enchufe" viewBox="0 0 52 24" width="52" height="24" aria-hidden="true"><g class="clavija"><path class="hilo" d="M-10 12h22M18 9h6M18 15h6"/><path d="M19 5h-3a7 7 0 0 0 0 14h3z"/></g><g class="toma"><path class="hilo" d="M40 12h22"/><path d="M33 5h3a7 7 0 0 1 0 14h-3z"/></g></svg></button><p class="nota" id="avance">Cada dato enciende una parte de su edificio.</p></div>
+      <p class="nota">Prueba: la agenda es simulada y los datos no salen de este navegador.</p>
+    </form>
+    <div class="listo" id="listo" hidden>
+      <h2 tabindex="-1" id="t3">Visita agendada</h2>
+      <p>Así le llegaría la confirmación por WhatsApp.</p>
+      <div class="resumen" id="resumen"></div>
+      <div class="acciones"><button class="btn claro" id="copiar" type="button">Copiar resumen</button><button class="btn sec" id="cambiar" type="button">Cambiar datos</button></div>
+      <p class="nota" id="aviso" role="status">Prueba: no se envió ningún mensaje.</p>
+    </div>
+  </div>
+  <div class="mio" id="mio" aria-hidden="true">
+    <div class="letrero"><span>Su edificio</span></div>
+    <div class="mio-ventanas">
+      <div class="ventana ancha" data-c="barrio" style="--a:0"><div class="luz-apto"></div><div class="cristal"><div class="cortina"><p><small>Barrio</small><span></span></p></div></div></div>
+      <div class="ventana" data-c="cuantos" style="--a:2"><div class="luz-apto"></div><div class="cristal"><div class="cortina"><p><small>Cargadores</small><span></span></p></div></div></div><div class="ventana" data-c="tel" style="--a:5"><div class="luz-apto"></div><div class="cristal"><div class="cortina"><p><small>Celular</small><span></span></p></div></div></div>
+      <div class="ventana" data-c="dia" style="--a:1"><div class="luz-apto"></div><div class="cristal"><div class="cortina"><p><small>Día</small><span></span></p></div></div></div><div class="ventana" data-c="hora" style="--a:4"><div class="luz-apto"></div><div class="cristal"><div class="cortina"><p><small>Hora</small><span></span></p></div></div></div>
+    </div>
+    <div class="mio-garaje"><div class="mio-garaje-luz"></div></div>
+    <i class="t1"></i><i class="t2"></i><i class="t3"></i>
+  </div>
+</div></section>
+</main>
+<footer class="pie">Prueba interna de diseño. No es el sitio oficial de JVTEL.</footer>
+
+<script src="js/motion-15.0.3.js"></script>
+<script>
+const $=s=>document.querySelector(s), quieto=matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+/* Luces: la foto encendida, cortada por apartamento. Medidas sobre 1600 x 900 */
+const cols=[[824,1012],[1012,1064],[1064,1222],[1222,1386],[1386,1430],[1430,1600]], filas=[[525,656],[397,525],[270,397],[142,270],[0,142]];
+const luces=[];
+function luz(x0,y0,x1,y1,en,cl=''){
+  const d=document.createElement('div'),w=x1-x0,h=y1-y0; d.className='luz '+cl;
+  d.style.cssText=`left:${x0/16}%;top:${y0/9}%;width:${w/16}%;height:${h/9}%`;
+  d.innerHTML=`<img src="img/fg-on.webp" alt="" style="width:${160000/w}%;height:${90000/h}%;left:${-x0/w*100}%;top:${-y0/h*100}%">`;
+  $('#luces').append(d); luces.push([d,en]);
+}
+filas.forEach((f,i)=>cols.forEach((c,j)=>luz(c[0],f[0],c[1],f[1],.5+i*.075+[.02,0,.01,.03,.045,.055][j])));
+luz(740,656,1600,900,.9,'garaje');
+
+/* El cable: tramo principal hasta el cargador y subida por los pisos */
+const main=[...document.querySelectorAll('.halo:not(.s),.viva:not(.s)')], sube=[...document.querySelectorAll('.halo.s,.viva.s')], chispa=$('.cable circle');
+const L=main[0].getTotalLength(), S=sube[0].getTotalLength();
+main.forEach(p=>p.style.strokeDasharray=L); sube.forEach(p=>p.style.strokeDasharray=S);
+const lim=v=>Math.max(0,Math.min(1,v)), medio=$('.medio'), frente=$('.frente'), portada=$('#portada');
+let intro=0, mx=0, my=0, cx=0, cy=0, p=-1, pide=false;
+function pinta(){
+  pide=false;
+  const alto=portada.offsetHeight-innerHeight, sc=quieto?1:lim(scrollY/(alto*.86));
+  const q=quieto?1:Math.max(sc,intro);
+  cx+=(mx-cx)*.12; cy+=(my-cy)*.12;
+  medio.style.transform=`translate3d(${cx*-5}px,0,0) scale(${1.015+sc*.025})`;
+  frente.style.transform=`translate3d(${cx*-12}px,0,0) scale(${1.02+sc*.09})`;
+  if(q!==p){ p=q;
+    const a=lim(q/.9), b=lim((q-.48)/.38);
+    main.forEach(e=>e.style.strokeDashoffset=L*(1-a)); sube.forEach(e=>{e.style.strokeDashoffset=S*(1-b);e.style.opacity=b?1:0});
+    const pt=main[0].getPointAtLength(L*a); chispa.setAttribute('cx',pt.x); chispa.setAttribute('cy',pt.y);
+    luces.forEach(([d,en])=>d.classList.toggle('si',q>=en));
+  }
+  if(Math.abs(mx-cx)>.004) pedir();
+}
+function pedir(){ if(!pide){pide=true;requestAnimationFrame(pinta)} }
+addEventListener('scroll',pedir,{passive:true}); addEventListener('resize',()=>{p=-1;pedir()});
+if(!quieto){
+  if(matchMedia('(hover:hover)').matches) addEventListener('pointermove',e=>{mx=e.clientX/innerWidth*2-1;pedir()},{passive:true});
+  let t0; const entra=t=>{t0??=t;const k=lim((t-t0)/1800);intro=.46*(1-Math.pow(1-k,4));pedir();if(k<1)requestAnimationFrame(entra)};
+  requestAnimationFrame(entra);
+}
+pinta();
+
+/* Frase: cada palabra se enciende al cruzar la línea de lectura */
+const fr=$('#frase'); fr.innerHTML=fr.textContent.split(' ').map(w=>`<i>${w}</i>`).join(' ');
+const pal=[...fr.children];
+if(quieto) pal.forEach(w=>w.className='si');
+else{ let ped=false; const leer=()=>{ped=false;const b=fr.getBoundingClientRect(),k=lim((innerHeight*.85-b.top)/(innerHeight*.3+b.height));pal.forEach((w,i)=>w.classList.toggle('si',k*pal.length>i))};
+  addEventListener('scroll',()=>{if(!ped){ped=true;requestAnimationFrame(leer)}},{passive:true}); leer(); }
+
+/* Fachada de clientes: la onda de luz sigue la distancia entre ventanas. Animación con Motion (motion.dev, licencia MIT) */
+(()=>{
+  const torre=$('#torre'), cuad=$('#ventanas'), garaje=$('.cochera'), tramos=[...document.querySelectorAll('.linea i')], filtros=[...document.querySelectorAll('.filtros button')], M=window.Motion;
+  const aptos=[...cuad.children].map(v=>({v,luz:v.querySelector('.luz-apto'),cortina:v.querySelector('.cortina'),on:!1})), anda=!quieto&&M, suave=[.22,1,.36,1];
+  let sector='todos', vivas=[];
+  const centro=v=>[v.offsetLeft+v.offsetWidth/2,v.offsetTop+v.offsetHeight/2];
+  const mueve=(el,k,o)=>vivas.push(M.animate(el,k,o));
+
+  /* El cable baja por la derecha, cruza sobre el garaje y llega al cargador de la foto */
+  function cable(){
+    const t=torre.getBoundingClientRect(), g=garaje.getBoundingClientRect(), y=g.top-t.top+g.height*.09, x=t.right-(g.left+g.width*.859), der=parseFloat(getComputedStyle(tramos[0]).right);
+    tramos[0].style.height=y+3+'px';
+    Object.assign(tramos[1].style,{top:y+'px',width:x-der+'px'});
+    Object.assign(tramos[2].style,{top:y+'px',right:x-1+'px',height:g.height*.43+'px'});
+  }
+  new ResizeObserver(cable).observe(torre);
+
+  function onda(desde){
+    vivas.forEach(a=>a.stop()); vivas=[];
+    const [x0,y0]=centro(desde), paso=cuad.querySelector('.ventana:not(.ancha)').offsetWidth;
+    aptos.forEach(a=>{
+      const va=sector=='todos'||a.v.dataset.s==sector, [x,y]=centro(a.v), delay=.06*Math.hypot(x-x0,y-y0)/paso, hoy=+getComputedStyle(a.luz).opacity;
+      if(!anda){a.luz.style.opacity=+va; a.cortina.style.transform=va?'':'translateY(-102%)'; return}
+      if(va){
+        mueve(a.luz,{opacity:[hoy,.9,.25,1]},{duration:.5,delay,ease:'easeOut'});
+        mueve(a.cortina,{y:'0%'},{duration:.8,delay:a.on?0:delay+.3,ease:suave});
+      }else{
+        mueve(a.cortina,{y:'-102%'},{duration:.45,delay:delay*.5,ease:suave});
+        mueve(a.luz,{opacity:0},{duration:.3,delay:delay*.5+.25,ease:'easeOut'});
+      }
+      a.on=va;
+    });
+  }
+  filtros.forEach(b=>b.addEventListener('click',()=>{
+    sector=b.dataset.f; filtros.forEach(x=>x.setAttribute('aria-pressed',x==b));
+    onda(aptos.find(a=>sector=='todos'||a.v.dataset.s==sector).v);
+  }));
+  cuad.addEventListener('click',e=>{const v=e.target.closest('.ventana'); if(v&&anda) onda(v)});
+  if(!anda) return;
+  torre.classList.add('js');
+  aptos.forEach(a=>M.animate(a.cortina,{y:'-102%'},{duration:0}));
+  M.inView(cuad,()=>{
+    M.animate(tramos[0],{scaleY:[0,1]},{duration:1.1,ease:suave});
+    setTimeout(()=>onda(aptos.reduce((m,a)=>a.v.offsetTop-a.v.offsetLeft<m.v.offsetTop-m.v.offsetLeft?a:m).v),200);
+  },{amount:.2});
+  M.inView(garaje,()=>{
+    M.animate(tramos[1],{scaleX:[0,1]},{duration:.6,delay:.5,ease:suave});
+    M.animate(tramos[2],{scaleY:[0,1]},{duration:.4,delay:1,ease:suave});
+    M.animate('.cochera-luz',{opacity:[0,.9,.25,1]},{duration:.6,delay:1.3,ease:'easeOut'});
+  },{amount:.5});
+})();
+
+/* Agenda simulada: próximos cinco días hábiles */
+const festivos=['2027-01-01','2027-01-11'], dias=[], d=new Date();
+while(dias.length<5){ d.setDate(d.getDate()+1);
+  const iso=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+  if(d.getDay()%6&&!festivos.includes(iso)) dias.push(new Date(d)); }
+const f=(x,o)=>new Intl.DateTimeFormat('es-CO',o).format(x);
+const corta=(x,o)=>f(x,o).replace('.','');
+function opciones(id,nombre,lista){ const c=$(id);
+  c.innerHTML=lista.map(([v,html,corto])=>`<label><input type="radio" name="${nombre}" value="${v}" data-corto="${corto||v}">${html||v}</label>`).join('')+'<i></i>';
+  c.addEventListener('change',()=>{const n=[...c.querySelectorAll('input')].findIndex(x=>x.checked);c.style.setProperty('--i',n);c.classList.add('con')});
+}
+opciones('#cuantos','cuantos',[['1'],['2 a 5'],['Más de 5'],['Todavía no sé','','Por definir']]);
+opciones('#dias','dia',dias.map(x=>[f(x,{weekday:'long',day:'numeric',month:'long'}),`<small>${corta(x,{weekday:'short'})}</small><strong>${x.getDate()}</strong><small>${corta(x,{month:'short'})}</small>`,`${corta(x,{weekday:'short'})} ${x.getDate()} ${corta(x,{month:'short'})}`]));
+opciones('#horas','hora',[['8:00 a. m.'],['10:30 a. m.'],['2:00 p. m.']]);
+
+const form=$('#form'), mio=$('#mio'), algo=v=>v.trim();
+const reglas={edificio:[algo,'Escriba el nombre del edificio.','#e1'],barrio:[algo,'Escriba el barrio.','#e2'],cuantos:[algo,'Elija cuántos cargadores han pedido.','#e4'],dia:[algo,'Elija un día para la visita.','#e5'],hora:[algo,'Elija una hora.','#e6'],tel:[v=>/^(57)?3\d{9}$/.test(v.replace(/\D/g,'')),'Escriba un celular de 10 dígitos, por ejemplo 300 123 4567.','#e3']};
+const campos=n=>form.querySelectorAll(`[name=${n}]`), vale=n=>!!reglas[n][0](form.elements[n].value);
+function revisa(n){const b=vale(n);campos(n).forEach(i=>i.setAttribute('aria-invalid',!b));$(reglas[n][2]).textContent=b?'':reglas[n][1];return b}
+/* Cada dato válido enciende su parte del edificio; el cable baja con el avance y al final llega al cargador */
+function enciende(){
+  let k=0;
+  for(const n in reglas){ const on=vale(n), el=n=='edificio'?mio.querySelector('.letrero'):mio.querySelector(`[data-c=${n}]`), marcado=form.querySelector(`[name=${n}]:checked`);
+    if(on){k++; el.querySelector('span').textContent=marcado?marcado.dataset.corto:form.elements[n].value.trim()}
+    else if(n=='edificio') el.querySelector('span').textContent='Su edificio';
+    el.classList.toggle('on',on); }
+  mio.style.setProperty('--k',k/6); mio.classList.toggle('lleno',k==6);
+  $('#avance').textContent=k==6?'Todo encendido. Ya puede agendar.':k?`${k} de 6 datos listos.`:'Cada dato enciende una parte de su edificio.';
+}
+form.addEventListener('input',e=>{const n=e.target.name; if(e.target.getAttribute('aria-invalid')=='true')revisa(n); enciende()});
+mio.addEventListener('click',e=>{const v=e.target.closest('[data-c],.letrero'); if(v&&!form.hidden) form.querySelector(`[name=${v.dataset.c||'edificio'}]`).focus()});
+enciende();
+form.addEventListener('submit',e=>{ e.preventDefault();
+  const mal=Object.keys(reglas).filter(n=>!revisa(n)); if(mal.length){campos(mal[0])[0].focus();return}
+  const v=Object.fromEntries(new FormData(form));
+  $('#resumen').textContent=`Visita técnica JVTEL\n${v.edificio.trim()}, ${v.barrio.trim()}\n${v.dia}, ${v.hora}\nCargadores solicitados: ${v.cuantos}\nContacto: ${v.tel.trim()}\n\nTenga a mano el acceso a los contadores y al tablero eléctrico.`;
+  form.hidden=true; $('#listo').hidden=false; $('#t3').focus({preventScroll:true}); $('#agendar').scrollIntoView();
+});
+$('#cambiar').onclick=()=>{$('#listo').hidden=true;form.hidden=false;$('#edificio').focus()};
+$('#copiar').onclick=async()=>{try{await navigator.clipboard.writeText($('#resumen').textContent);$('#aviso').textContent='Resumen copiado.'}catch{$('#aviso').textContent='No se pudo copiar. Seleccione el texto y cópielo a mano.'}};
+</script>
+<script src="js/efectos.js"></script>
+</body>
+</html>
